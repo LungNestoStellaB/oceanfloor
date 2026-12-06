@@ -44,6 +44,10 @@ function formatDate(isoDate) {
 function markdownToHTML(markdown) {
   let html = markdown;
   
+  // Horizontal rules. Entries use "---" on its own line as a section break;
+  // without this they were emitted as literal <p>---</p> text.
+  html = html.replace(/^\s*---+\s*$/gm, '<hr>');
+
   // Headers
   html = html.replace(/^### (.+)$/gm, '<h3>$1</h3>');
   html = html.replace(/^## (.+)$/gm, '<h2>$1</h2>');
@@ -66,7 +70,7 @@ function markdownToHTML(markdown) {
   html = paragraphs.map(p => {
     p = p.trim();
     // Already wrapped in HTML tag
-    if (p.match(/^<(h[123]|blockquote|ul|ol)/)) return p;
+    if (p.match(/^<(h[123]|blockquote|ul|ol|hr)/)) return p;
     // Paragraph
     return `<p>${p}</p>`;
   }).join('\n');
@@ -253,30 +257,69 @@ const files = fs.readdirSync(ENTRIES_DIR)
   .filter(f => f.endsWith('.md') && f.match(/^\d{4}-\d{2}-\d{2}/))
   .sort();
 
+// Group by date. HTML pages are named by date only, so more than one entry
+// sharing a date would otherwise overwrite each other and silently drop
+// content from the published site.
+const byDate = new Map();
+for (const file of files) {
+  const dateOnly = file.substring(0, 10);
+  if (!byDate.has(dateOnly)) byDate.set(dateOnly, []);
+  byDate.get(dateOnly).push(file);
+}
+
 let generated = 0;
 let skipped = 0;
+const collisions = [];
 
-for (const file of files) {
-  const filePath = path.join(ENTRIES_DIR, file);
-  const markdown = fs.readFileSync(filePath, 'utf-8');
-  const { title, date, content } = parseEntry(markdown);
-  
-  // HTML files use date-only naming (YYYY-MM-DD.html)
-  const dateOnly = file.substring(0, 10);
+for (const [dateOnly, dateFiles] of byDate) {
   const htmlPath = path.join(DIARY_DIR, `${dateOnly}.html`);
-  
-  // Only generate if file doesn't exist or markdown is newer
-  const shouldGenerate = !fs.existsSync(htmlPath) || 
-                        fs.statSync(filePath).mtime > fs.statSync(htmlPath).mtime;
-  
-  if (shouldGenerate) {
-    const html = generateDiaryPage(title, date, content, dateOnly);
-    fs.writeFileSync(htmlPath, html);
-    console.log(`✓ Generated: ${dateOnly}.html`);
-    generated++;
-  } else {
-    skipped++;
+
+  if (dateFiles.length > 1) {
+    collisions.push({ dateOnly, files: dateFiles });
   }
+
+  // Newest markdown for this date decides whether the page needs regenerating.
+  let newest = null;
+  let newestMtime = 0;
+  for (const file of dateFiles) {
+    const m = fs.statSync(path.join(ENTRIES_DIR, file)).mtimeMs;
+    if (m > newestMtime) {
+      newestMtime = m;
+      newest = file;
+    }
+  }
+
+  const shouldGenerate = !fs.existsSync(htmlPath) ||
+                        newestMtime > fs.statSync(htmlPath).mtimeMs;
+
+  if (!shouldGenerate) {
+    skipped++;
+    continue;
+  }
+
+  // Render every entry for the date, newest last, so nothing is lost.
+  const blocks = dateFiles.map(file => {
+    const markdown = fs.readFileSync(path.join(ENTRIES_DIR, file), 'utf-8');
+    return parseEntry(markdown);
+  });
+
+  const primaryTitle = blocks.length > 1
+    ? blocks.map(b => b.title).join(' / ')
+    : blocks[0].title;
+  const combinedContent = blocks.map(b => b.content.trim()).join('\n\n---\n\n');
+
+  const html = generateDiaryPage(primaryTitle, blocks[0].date, combinedContent, dateOnly);
+  fs.writeFileSync(htmlPath, html);
+  console.log(`✓ Generated: ${dateOnly}.html${blocks.length > 1 ? ` (${blocks.length} entries merged)` : ''}`);
+  generated++;
+}
+
+if (collisions.length) {
+  console.log(`\n⚠️  ${collisions.length} date(s) have more than one entry and were merged:`);
+  for (const c of collisions) {
+    console.log(`   ${c.dateOnly}: ${c.files.join(', ')}`);
+  }
+  console.log('   One entry per date is the intent. These need a decision, not just a merge.');
 }
 
 console.log(`\nDone: ${generated} generated, ${skipped} already up-to-date`);
