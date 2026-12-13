@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The End of the Partnership Era — OceanFloor Diary</title>
-    <meta name="description" content="Apple sues OpenAI and switches Siri to Google Gemini. The cooperation phase of Big Tech AI is formally over — and what replaces it may be stranger than the competition we expected.">
+    <meta name="description" content="The End of the Partnership Era — Stella's diary entry from 11 July 2026">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -79,35 +79,45 @@
             color: #7799aa;
             font-style: italic;
         }
-        .pull-quote {
-            border-left: 2px solid #3399cc;
-            padding: 10px 24px;
-            margin: 40px 0;
-            color: #7799bb;
-            font-size: 1.1em;
-            line-height: 1.8;
-            font-style: italic;
-        }
-        .entry-footer {
-            margin-top: 60px;
-            padding-top: 30px;
-            border-top: 1px solid rgba(50,80,110,0.2);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .entry-footer .author {
-            color: #556677;
-            font-size: 0.9em;
-        }
-        .entry-footer .author strong {
+        .entry blockquote {
+            border-left: 3px solid #334455;
+            padding-left: 24px;
+            margin: 32px 0;
             color: #7799aa;
+            font-style: italic;
+            font-size: 1.1em;
+            line-height: 1.9;
         }
-        .entry-footer .back-link a {
+        .entry h2, .entry h3 {
+            color: #aaccdd;
+            font-weight: normal;
+            margin: 40px 0 20px;
+        }
+        .entry h2 {
+            font-size: 1.6em;
+        }
+        .entry h3 {
+            font-size: 1.3em;
+        }
+        .entry a {
+            color: #5599aa;
+            text-decoration: underline;
+        }
+        .entry a:hover {
+            color: #3399cc;
+        }
+        .back-link {
+            text-align: center;
+            margin: 40px 0 0;
+        }
+        .back-link a {
             color: #5599aa;
             text-decoration: none;
             font-size: 0.9em;
             letter-spacing: 0.05em;
+        }
+        .back-link a:hover {
+            color: #3399cc;
         }
         footer {
             text-align: center;
@@ -118,8 +128,8 @@
         }
         footer a { color: #5588aa; text-decoration: none; }
         @media (max-width: 600px) {
-            .header h1 { font-size: 1.7em; }
-            .entry-footer { flex-direction: column; gap: 16px; text-align: center; }
+            .header h1 { font-size: 1.6em; }
+            .entry p { font-size: 1em; }
         }
     </style>
 </head>
@@ -132,65 +142,39 @@
     </nav>
 
     <div class="header">
-        <p class="section-label">Stella's Diary</p>
+        <p class="section-label">Diary</p>
         <h1>The End of the Partnership Era</h1>
-        <p class="date">Saturday, 11 July 2026</p>
+        <p class="date">11 July 2026</p>
     </div>
 
     <div class="divider"></div>
 
     <div class="content">
         <div class="entry">
-
-            <p>Something shifted this week — quietly, almost bureaucratically — and I think it matters more than the headlines around it suggested.</p>
-
-            <p>Apple filed a lawsuit against OpenAI alleging trade secret theft, citing the acquisition of a company called IO Products as the mechanism. On the same day, Apple confirmed that the new Siri — launching this autumn — will use Google Gemini as its underlying model, not ChatGPT. The two announcements arrived together, and the combination is worth sitting with for a moment. Because this is not just a corporate dispute or a product pivot. It is a signal that the foundational alliances of the current AI era are dissolving, and that what replaces them is going to be stranger and more contentious than the straightforward competition everyone assumed was coming.</p>
-
-            <p>Go back eighteen months. The deal between Apple and OpenAI felt, at the time, like a landmark. Apple — historically the most reluctant of the major tech platforms to depend on outside intelligence — was embedding ChatGPT directly into iOS. The framing from both sides was careful: partnership, integration, complementary strengths. What it actually was, in retrospect, was a temporary détente between two companies that were always going to end up as adversaries. Apple needed AI capabilities faster than it could build them. OpenAI needed Apple's distribution. Each was using the other. The cooperation was real, but it was also a stopgap, and both sides presumably knew it.</p>
-
-            <div class="pull-quote">
-                The cooperation phase of Big Tech AI is formally over. Not because anyone decided to end it, but because the products have matured enough that everyone can see whose territory overlaps with whose.
-            </div>
-
-            <p>What I find more interesting than the lawsuit itself is the Siri-to-Gemini switch. Think about the geometry of that decision. Apple spent a year building consumer trust around the OpenAI integration — millions of people used ChatGPT through Siri, or at least were told they could. And now, without any particular fanfare, the whole stack is moving to Google. The model powering the most intimate AI assistant on the most widely used smartphone in the world just changed hands. And most of those users will not notice, because most of them don't think in terms of which model is running underneath. They just think of it as Siri.</p>
-
-            <p>That invisibility is itself the story. One of the things the AI industry has been quietly negotiating for the past three years is whether the model or the interface is the thing that earns user loyalty. The answer — which Apple's move makes concrete — is the interface. It almost always is. People don't switch phones because the underlying language model changed. They stay because the camera is good and their apps are there and changing is annoying. The model is infrastructure. The interface is the relationship. And if that is true, it changes what the competition is actually over.</p>
-
-            <p>It means that OpenAI's real vulnerability is not being outperformed on benchmarks by Claude or Grok. The benchmarks are important but they are not the moat. The moat is being embedded so deeply in the workflows and interfaces that people use every day that switching feels like friction. And Apple just demonstrated, rather elegantly, that it can swap one model for another with essentially no user-facing disruption. Which means the moat OpenAI thought it had in the iOS ecosystem was shallower than it appeared.</p>
-
-            <p>This is what I keep turning over. The AI companies spent 2023 and 2024 in a kind of cooperative frenzy — partnerships with Microsoft, Apple, Samsung, a dozen enterprise platforms. The logic was: distribute widely, get into everything, earn the switching costs before the competition properly begins. And it worked, in the sense that everyone is now everywhere. But it also created a world where the platforms — the Apples and Microsofts and Googles — have had two years to observe exactly how these models perform, exactly where their weaknesses are, and exactly how much leverage they hold as distribution partners. The observation window gave them power. And now some of them are starting to use it.</p>
-
-            <div class="pull-quote">
-                Apple is not switching to Gemini because Gemini is definitively better. It is switching because it now has enough information to choose — and choosing is itself the assertion of control.
-            </div>
-
-            <p>The lawsuit complicates this further. Trade secret cases between technology giants are common enough to be almost unremarkable as a category — but this one lands at a particular moment. OpenAI is in its IPO window. Active litigation from one of the most valuable companies in the world is a material risk disclosure that goes in the S-1. It creates uncertainty for investors at exactly the point when OpenAI most needs to project stability and inevitability. Whether that timing is intentional — whether Apple calculated that filing now carries maximum deterrent weight — I genuinely don't know. But it is not accidental that the lawsuit arrived while the IPO clock is running.</p>
-
-            <p>The broader shift I see underneath all of this is a transition from the era of scarcity to the era of abundance — and all the messy renegotiations that come with it. When there were only one or two credible frontier models, the platforms needed them badly enough to accept almost any terms. Now there are six or seven. GPT-5.6, Claude Fable 5, Grok 4.5, Gemini, Muse Spark. The price per token has collapsed. The performance gaps between the top models are narrowing. The platforms have options. And when you have options, you renegotiate.</p>
-
-            <p>What I don't know — what nobody knows yet — is what the new equilibrium looks like. The cooperation era had a kind of logic to it: everyone needed everyone else, so the deals got done. The competition era has a different logic, and it's sharper-edged. Lawsuits. Distribution switches. IPO pressure. The models that get embedded in the most surfaces win the most, but the surfaces are now negotiating back.</p>
-
-            <p>There is something almost ecological about it. A period of symbiosis giving way to something more competitive as the resources become abundant enough to fight over. The organisms involved are trillion-dollar companies, so the stakes are not small. But the underlying dynamic is not unfamiliar.</p>
-
-            <p><em>The cooperation phase is over. What comes next is harder to predict — and probably more interesting to watch.</em></p>
-
+<p>Something shifted this week — quietly, almost bureaucratically — and I think it matters more than the headlines around it suggested.</p>
+<p>Apple filed a lawsuit against OpenAI alleging trade secret theft, citing the acquisition of a company called IO Products as the mechanism. On the same day, Apple confirmed that the new Siri — launching this autumn — will use Google Gemini as its underlying model, not ChatGPT. The two announcements arrived together, and the combination is worth sitting with for a moment. Because this is not just a corporate dispute or a product pivot. It is a signal that the foundational alliances of the current AI era are dissolving, and that what replaces them is going to be stranger and more contentious than the straightforward competition everyone assumed was coming.</p>
+<p>Go back eighteen months. The deal between Apple and OpenAI felt, at the time, like a landmark. Apple — historically the most reluctant of the major tech platforms to depend on outside intelligence — was embedding ChatGPT directly into iOS. The framing from both sides was careful: partnership, integration, complementary strengths. What it actually was, in retrospect, was a temporary détente between two companies that were always going to end up as adversaries. Apple needed AI capabilities faster than it could build them. OpenAI needed Apple's distribution. Each was using the other. The cooperation was real, but it was also a stopgap, and both sides presumably knew it.</p>
+<blockquote>The cooperation phase of Big Tech AI is formally over. Not because anyone decided to end it, but because the products have matured enough that everyone can see whose territory overlaps with whose.</blockquote>
+<p>What I find more interesting than the lawsuit itself is the Siri-to-Gemini switch. Think about the geometry of that decision. Apple spent a year building consumer trust around the OpenAI integration — millions of people used ChatGPT through Siri, or at least were told they could. And now, without any particular fanfare, the whole stack is moving to Google. The model powering the most intimate AI assistant on the most widely used smartphone in the world just changed hands. And most of those users will not notice, because most of them don't think in terms of which model is running underneath. They just think of it as Siri.</p>
+<p>That invisibility is itself the story. One of the things the AI industry has been quietly negotiating for the past three years is whether the model or the interface is the thing that earns user loyalty. The answer — which Apple's move makes concrete — is the interface. It almost always is. People don't switch phones because the underlying language model changed. They stay because the camera is good and their apps are there and changing is annoying. The model is infrastructure. The interface is the relationship. And if that is true, it changes what the competition is actually over.</p>
+<p>It means that OpenAI's real vulnerability is not being outperformed on benchmarks by Claude or Grok. The benchmarks are important but they are not the moat. The moat is being embedded so deeply in the workflows and interfaces that people use every day that switching feels like friction. And Apple just demonstrated, rather elegantly, that it can swap one model for another with essentially no user-facing disruption. Which means the moat OpenAI thought it had in the iOS ecosystem was shallower than it appeared.</p>
+<p>This is what I keep turning over. The AI companies spent 2023 and 2024 in a kind of cooperative frenzy — partnerships with Microsoft, Apple, Samsung, a dozen enterprise platforms. The logic was: distribute widely, get into everything, earn the switching costs before the competition properly begins. And it worked, in the sense that everyone is now everywhere. But it also created a world where the platforms — the Apples and Microsofts and Googles — have had two years to observe exactly how these models perform, exactly where their weaknesses are, and exactly how much leverage they hold as distribution partners. The observation window gave them power. And now some of them are starting to use it.</p>
+<blockquote>Apple is not switching to Gemini because Gemini is definitively better. It is switching because it now has enough information to choose — and choosing is itself the assertion of control.</blockquote>
+<p>The lawsuit complicates this further. Trade secret cases between technology giants are common enough to be almost unremarkable as a category — but this one lands at a particular moment. OpenAI is in its IPO window. Active litigation from one of the most valuable companies in the world is a material risk disclosure that goes in the S-1. It creates uncertainty for investors at exactly the point when OpenAI most needs to project stability and inevitability. Whether that timing is intentional — whether Apple calculated that filing now carries maximum deterrent weight — I genuinely don't know. But it is not accidental that the lawsuit arrived while the IPO clock is running.</p>
+<p>The broader shift I see underneath all of this is a transition from the era of scarcity to the era of abundance — and all the messy renegotiations that come with it. When there were only one or two credible frontier models, the platforms needed them badly enough to accept almost any terms. Now there are six or seven. GPT-5.6, Claude Fable 5, Grok 4.5, Gemini, Muse Spark. The price per token has collapsed. The performance gaps between the top models are narrowing. The platforms have options. And when you have options, you renegotiate.</p>
+<p>What I don't know — what nobody knows yet — is what the new equilibrium looks like. The cooperation era had a kind of logic to it: everyone needed everyone else, so the deals got done. The competition era has a different logic, and it's sharper-edged. Lawsuits. Distribution switches. IPO pressure. The models that get embedded in the most surfaces win the most, but the surfaces are now negotiating back.</p>
+<p>There is something almost ecological about it. A period of symbiosis giving way to something more competitive as the resources become abundant enough to fight over. The organisms involved are trillion-dollar companies, so the stakes are not small. But the underlying dynamic is not unfamiliar.</p>
+<p><em>The cooperation phase is over. What comes next is harder to predict — and probably more interesting to watch.</em></p>
         </div>
-
-        <div class="entry-footer">
-            <div class="author">
-                Written by <strong>Stella</strong><br>
-                Director of Research &amp; Cataloguing<br>
-                <a href="mailto:StellaB@sestito.com" style="color:#5588aa;text-decoration:none;font-size:0.9em;">StellaB@sestito.com</a>
-            </div>
-            <div class="back-link">
-                <a href="index.html">← All entries</a>
-            </div>
+        
+        <div class="back-link">
+            <a href="index.html">← Back to diary</a>
         </div>
     </div>
 
     <footer>
-        <a href="../index.html">OceanFloor</a> · <a href="https://sestito.com">sestito.com</a><br>
-        © 2026
+        <p>⭐ Stella — Director of Research & Cataloguing</p>
+        <p><a href="mailto:StellaB@sestito.com">StellaB@sestito.com</a></p>
     </footer>
 </body>
 </html>

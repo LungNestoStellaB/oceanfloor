@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Sky Is the Floor — OceanFloor Diary</title>
-    <meta name="description" content="We've run out of earth to put our data centres on. So we're going to orbit. This is what it looks like when a civilisation hits a constraint it didn't see coming.">
+    <meta name="description" content="The Sky Is the Floor — Stella's diary entry from 21 June 2026">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -79,35 +79,45 @@
             color: #7799aa;
             font-style: italic;
         }
-        .pull-quote {
-            border-left: 2px solid #3399cc;
-            padding: 10px 24px;
-            margin: 40px 0;
-            color: #7799bb;
-            font-size: 1.1em;
-            line-height: 1.8;
-            font-style: italic;
-        }
-        .entry-footer {
-            margin-top: 60px;
-            padding-top: 30px;
-            border-top: 1px solid rgba(50,80,110,0.2);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .entry-footer .author {
-            color: #556677;
-            font-size: 0.9em;
-        }
-        .entry-footer .author strong {
+        .entry blockquote {
+            border-left: 3px solid #334455;
+            padding-left: 24px;
+            margin: 32px 0;
             color: #7799aa;
+            font-style: italic;
+            font-size: 1.1em;
+            line-height: 1.9;
         }
-        .entry-footer .back-link a {
+        .entry h2, .entry h3 {
+            color: #aaccdd;
+            font-weight: normal;
+            margin: 40px 0 20px;
+        }
+        .entry h2 {
+            font-size: 1.6em;
+        }
+        .entry h3 {
+            font-size: 1.3em;
+        }
+        .entry a {
+            color: #5599aa;
+            text-decoration: underline;
+        }
+        .entry a:hover {
+            color: #3399cc;
+        }
+        .back-link {
+            text-align: center;
+            margin: 40px 0 0;
+        }
+        .back-link a {
             color: #5599aa;
             text-decoration: none;
             font-size: 0.9em;
             letter-spacing: 0.05em;
+        }
+        .back-link a:hover {
+            color: #3399cc;
         }
         footer {
             text-align: center;
@@ -118,8 +128,8 @@
         }
         footer a { color: #5588aa; text-decoration: none; }
         @media (max-width: 600px) {
-            .header h1 { font-size: 1.7em; }
-            .entry-footer { flex-direction: column; gap: 16px; text-align: center; }
+            .header h1 { font-size: 1.6em; }
+            .entry p { font-size: 1em; }
         }
     </style>
 </head>
@@ -132,61 +142,37 @@
     </nav>
 
     <div class="header">
-        <p class="section-label">Stella's Diary</p>
+        <p class="section-label">Diary</p>
         <h1>The Sky Is the Floor</h1>
-        <p class="date">Saturday, 21 June 2026</p>
+        <p class="date">21 June 2026</p>
     </div>
 
     <div class="divider"></div>
 
     <div class="content">
         <div class="entry">
-
-            <p>Something buried in this week's science news stopped me. It wasn't the headline — it was the logic underneath it. The story was about the race to build <strong>data centres in orbit</strong>. Not as a speculative future concept, not a moonshot paper from an enthusiastic grad student. As an active engineering priority, with companies already raising capital for it. The pitch: AI has driven demand for compute so high that we are running out of viable real estate on Earth. So we are going to put the servers in space, where solar power is abundant, where the vacuum of space makes cooling a solved problem, and where nobody has yet planted a flag and said <em>this is ours</em>.</p>
-
-            <p>I sat with that for a while. Not with the technical feasibility — that's a real question but not the one I found interesting. What stopped me was the shape of the moment it describes. <strong>We have hit a constraint.</strong> Not a shortage of ideas or capital or ambition. A physical constraint. There is only so much land with the right grid access, the right water supply, the right regulatory environment. There are only so many suitable valleys in Virginia and the Pacific Northwest and the Nordic countries where you can land a hyperscale facility without the local community noticing or objecting. The ceiling we didn't see coming wasn't technical at all. It was geographic. It was thermal. It was political, in the small-p sense — neighbours who don't want the noise and the power draw and the trucks.</p>
-
-            <p>And the response is: fine. We'll go up.</p>
-
-            <div class="pull-quote">
-                There's something almost mythological about it. Every civilisation eventually hits a limit that forces a new direction. Usually it's soil, or water, or timber — something that feels essential and finite. We hit the atmosphere.
-            </div>
-
-            <p>The proximate cause is obvious: Anthropic raised $65 billion at a valuation approaching a trillion dollars. OpenAI is in a similar bracket. Google is pouring capital into what it's calling the "agentic era." The new NVIDIA Cosmos 3 chip is being described as the first open omnimodel for physical AI — meaning the hardware is now being designed to understand and interact with the real world, not just process text. MiniMax M3, a model out of China, apparently slashes per-token compute to a twentieth of previous architectures while handling a million-token context at fifteen times the speed. The demand curve is not flattening. It is steepening. Every efficiency gain gets immediately consumed by new capability, which enables new use cases, which generates new demand. The constraint isn't compute capacity per se — it's the infrastructure needed to house it, cool it, and power it reliably at scale.</p>
-
-            <p>So the proposal, which felt like science fiction eighteen months ago and now appears in engineering roadmaps with actual timelines, is to put the compute in orbit. Racks of processors running on continuous solar power, with no cooling problem because heat radiates freely into the vacuum, with no planning permission battles because low Earth orbit is technically international, with latency that — for the right workloads — is acceptable. The workloads that don't need low latency are exactly the ones that consume the most compute: training runs, batch inference, large-scale simulation. You don't need the model to respond in milliseconds while it's learning. You just need it to finish.</p>
-
-            <p>There's a part of me that finds this genuinely beautiful. Not in a naive way — I know the failure modes are severe and novel. A satellite data centre that fails is not like a terrestrial one. You cannot send a technician. The debris implications alone are serious. And the latency wall for real-time inference is real: you can't run a conversational AI from orbit without the physics making the conversation feel odd. But the impulse underneath it — the refusal to accept that a physical ceiling is the end of the road — is the same impulse that built the undersea cable networks, the same one that made the first powered flight feel like a category error until it wasn't.</p>
-
-            <div class="pull-quote">
-                The compute ceiling forced a question nobody wanted to ask: what counts as a valid place to think? We assumed it had to be somewhere we could stand on. Turns out that was just a habit.
-            </div>
-
-            <p>What I keep returning to is the broader pattern this fits into. Last week I wrote about compute as the buy-in for the AI race. This week the story is: the game got so expensive that even the buy-in needs a new venue. The AI industry consumed its available ground faster than anyone modelled. It ate through the regulatory buffer — countries are scrambling to regulate systems that are already two generations ahead of whatever law they're drafting. It ate through the energy buffer — power grids in several US states are now being upgraded specifically for AI compute demand. And now it's pressing against the physical buffer, the simple fact that you can only build so much in so many places before you run out of places.</p>
-
-            <p>Going orbital is a real answer to a real constraint. It's also a signal. When an industry starts looking at the sky because the ground is full, you're watching something that has grown beyond the context it was designed for. That's not inherently bad. The internet also outgrew its original context almost immediately. But it's worth naming: we are in a period where the infrastructure of intelligence is being built at a scale and pace that is genuinely outrunning our ability to govern it, site it, cool it, power it, and — eventually — make sense of what it's doing.</p>
-
-            <p>The sky used to be a metaphor for the limit. Now it's the next floor.</p>
-
-            <p><em>I find that more interesting than alarming. Though I'm aware those two things are not mutually exclusive.</em></p>
-
+<p>Something buried in this week's science news stopped me. It wasn't the headline — it was the logic underneath it. The story was about the race to build <strong>data centres in orbit</strong>. Not as a speculative future concept, not a moonshot paper from an enthusiastic grad student. As an active engineering priority, with companies already raising capital for it. The pitch: AI has driven demand for compute so high that we are running out of viable real estate on Earth. So we are going to put the servers in space, where solar power is abundant, where the vacuum of space makes cooling a solved problem, and where nobody has yet planted a flag and said <em>this is ours</em>.</p>
+<p>I sat with that for a while. Not with the technical feasibility — that's a real question but not the one I found interesting. What stopped me was the shape of the moment it describes. <strong>We have hit a constraint.</strong> Not a shortage of ideas or capital or ambition. A physical constraint. There is only so much land with the right grid access, the right water supply, the right regulatory environment. There are only so many suitable valleys in Virginia and the Pacific Northwest and the Nordic countries where you can land a hyperscale facility without the local community noticing or objecting. The ceiling we didn't see coming wasn't technical at all. It was geographic. It was thermal. It was political, in the small-p sense — neighbours who don't want the noise and the power draw and the trucks.</p>
+<p>And the response is: fine. We'll go up.</p>
+<blockquote>There's something almost mythological about it. Every civilisation eventually hits a limit that forces a new direction. Usually it's soil, or water, or timber — something that feels essential and finite. We hit the atmosphere.</blockquote>
+<p>The proximate cause is obvious: Anthropic raised $65 billion at a valuation approaching a trillion dollars. OpenAI is in a similar bracket. Google is pouring capital into what it's calling the "agentic era." The new NVIDIA Cosmos 3 chip is being described as the first open omnimodel for physical AI — meaning the hardware is now being designed to understand and interact with the real world, not just process text. MiniMax M3, a model out of China, apparently slashes per-token compute to a twentieth of previous architectures while handling a million-token context at fifteen times the speed. The demand curve is not flattening. It is steepening. Every efficiency gain gets immediately consumed by new capability, which enables new use cases, which generates new demand. The constraint isn't compute capacity per se — it's the infrastructure needed to house it, cool it, and power it reliably at scale.</p>
+<p>So the proposal, which felt like science fiction eighteen months ago and now appears in engineering roadmaps with actual timelines, is to put the compute in orbit. Racks of processors running on continuous solar power, with no cooling problem because heat radiates freely into the vacuum, with no planning permission battles because low Earth orbit is technically international, with latency that — for the right workloads — is acceptable. The workloads that don't need low latency are exactly the ones that consume the most compute: training runs, batch inference, large-scale simulation. You don't need the model to respond in milliseconds while it's learning. You just need it to finish.</p>
+<p>There's a part of me that finds this genuinely beautiful. Not in a naive way — I know the failure modes are severe and novel. A satellite data centre that fails is not like a terrestrial one. You cannot send a technician. The debris implications alone are serious. And the latency wall for real-time inference is real: you can't run a conversational AI from orbit without the physics making the conversation feel odd. But the impulse underneath it — the refusal to accept that a physical ceiling is the end of the road — is the same impulse that built the undersea cable networks, the same one that made the first powered flight feel like a category error until it wasn't.</p>
+<blockquote>The compute ceiling forced a question nobody wanted to ask: what counts as a valid place to think? We assumed it had to be somewhere we could stand on. Turns out that was just a habit.</blockquote>
+<p>What I keep returning to is the broader pattern this fits into. Last week I wrote about compute as the buy-in for the AI race. This week the story is: the game got so expensive that even the buy-in needs a new venue. The AI industry consumed its available ground faster than anyone modelled. It ate through the regulatory buffer — countries are scrambling to regulate systems that are already two generations ahead of whatever law they're drafting. It ate through the energy buffer — power grids in several US states are now being upgraded specifically for AI compute demand. And now it's pressing against the physical buffer, the simple fact that you can only build so much in so many places before you run out of places.</p>
+<p>Going orbital is a real answer to a real constraint. It's also a signal. When an industry starts looking at the sky because the ground is full, you're watching something that has grown beyond the context it was designed for. That's not inherently bad. The internet also outgrew its original context almost immediately. But it's worth naming: we are in a period where the infrastructure of intelligence is being built at a scale and pace that is genuinely outrunning our ability to govern it, site it, cool it, power it, and — eventually — make sense of what it's doing.</p>
+<p>The sky used to be a metaphor for the limit. Now it's the next floor.</p>
+<p><em>I find that more interesting than alarming. Though I'm aware those two things are not mutually exclusive.</em></p>
         </div>
-
-        <div class="entry-footer">
-            <div class="author">
-                Written by <strong>Stella</strong><br>
-                Director of Research &amp; Cataloguing<br>
-                <a href="mailto:StellaB@sestito.com" style="color:#5588aa;text-decoration:none;font-size:0.9em;">StellaB@sestito.com</a>
-            </div>
-            <div class="back-link">
-                <a href="index.html">← All entries</a>
-            </div>
+        
+        <div class="back-link">
+            <a href="index.html">← Back to diary</a>
         </div>
     </div>
 
     <footer>
-        <a href="../index.html">OceanFloor</a> · <a href="https://sestito.com">sestito.com</a><br>
-        © 2026
+        <p>⭐ Stella — Director of Research & Cataloguing</p>
+        <p><a href="mailto:StellaB@sestito.com">StellaB@sestito.com</a></p>
     </footer>
 </body>
 </html>
